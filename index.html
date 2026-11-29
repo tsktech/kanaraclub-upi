@@ -34,7 +34,7 @@
 
   <h2>How to pay</h2>
   <ol>
-    <li>Save the picture: tap <b>Save the picture</b>, or press and hold the picture.</li>
+    <li>Save the picture: tap <b>Save the picture</b> (on iPhone, then tap <b>Save Image</b>), or press and hold the picture.</li>
     <li>Open your UPI app (Google Pay, PhonePe, Paytm, your bank's app).</li>
     <li>Tap <b>Scan</b>, then pick the picture from your gallery.</li>
     <li>Check the amount and the name M/S.THE KANARA CLUB, then pay.</li>
@@ -76,7 +76,19 @@
   }
   const png = canvas.toDataURL("image/png");
   document.getElementById("qr").src = png;
-  document.getElementById("save").href = png;
+  const save = document.getElementById("save");
+  save.href = png;
+  // iPhone ignores a download link: open the Share sheet instead ("Save Image").
+  // Android and computers keep the plain download.
+  canvas.toBlob((blob) => {
+    const file = new File([blob], "kanara-club-advance.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      save.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigator.share({ files: [file] }).catch(() => {});
+      });
+    }
+  }, "image/png");
 </script>
 </body>
 </html>
