@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pay the room advance</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; font-size: 17px; margin: 0; padding: 24px 20px 40px; color: #1d1d1b; background: #f6f4ef; }
+  main { max-width: 420px; margin: 0 auto; }
+  .tag { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6b675e; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 20px; }
+  .amount { font-size: 40px; font-weight: 700; margin: 0; }
+  .facts { margin: 4px 0 24px; color: #4a463f; }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  a.btn { display: block; text-align: center; text-decoration: none; padding: 16px; margin: 0 0 12px; border-radius: 12px; font-size: 18px; font-weight: 600; background: #1d1d1b; color: #fff; }
+  a.btn.alt { background: #fff; color: #1d1d1b; border: 2px solid #1d1d1b; }
+  .note { font-size: 15px; color: #6b675e; margin-top: 20px; }
+  .upi { font-family: ui-monospace, monospace; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">Test page</p>
+  <h1>Pay the room advance</h1>
+  <p class="amount" id="amount"></p>
+  <p class="facts">To <span id="payee"></span><br>UPI ID <span class="upi" id="pa"></span><br><span id="note"></span></p>
+
+  <h2>Pay with</h2>
+  <a class="btn" id="gpay">Google Pay</a>
+  <a class="btn" id="phonepe">PhonePe</a>
+  <a class="btn" id="paytm">Paytm</a>
+  <a class="btn alt" id="any">Any UPI app</a>
+
+  <p class="note">Tap the app you use. It opens with the amount filled in. Check the amount, then approve.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const pa = "MSTHEKANARACLUB.eazypay@icici";
+  const pn = "THE KANARA CLUB";
+  const amRaw = q.get("am") || "1.00";
+  const am = /^\d{1,6}(\.\d{1,2})?$/.test(amRaw) ? Number(amRaw).toFixed(2) : "1.00";
+  const tn = (q.get("tn") || "TEST room advance").slice(0, 60);
+
+  const params = "pa=" + encodeURIComponent(pa) + "&pn=" + encodeURIComponent(pn) +
+    "&am=" + am + "&cu=INR&tn=" + encodeURIComponent(tn);
+
+  document.getElementById("amount").textContent = "₹ " + am;
+  document.getElementById("payee").textContent = pn;
+  document.getElementById("pa").textContent = pa;
+  document.getElementById("note").textContent = tn;
+
+  document.getElementById("gpay").href = "tez://upi/pay?" + params;
+  document.getElementById("phonepe").href = "phonepe://pay?" + params;
+  document.getElementById("paytm").href = "paytmmp://upi/pay?" + params;
+  document.getElementById("any").href = "upi://pay?" + params;
+</script>
+</body>
+</html>
