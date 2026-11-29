@@ -36,14 +36,17 @@
 </main>
 <script>
   const q = new URLSearchParams(location.search);
+  // Exactly as in the club's own ICICI Eazypay QR code (read 29-11-2026).
+  // tr is the club's Eazypay reference: without it ICICI rejects the payment.
   const pa = "MSTHEKANARACLUB.eazypay@icici";
-  const pn = "THE KANARA CLUB";
+  const pn = "M/S.THE KANARA CLUB";
+  const tr = "EZYS7022085899";
   const amRaw = q.get("am") || "1.00";
   const am = /^\d{1,6}(\.\d{1,2})?$/.test(amRaw) ? Number(amRaw).toFixed(2) : "1.00";
   const tn = (q.get("tn") || "TEST room advance").slice(0, 60);
 
-  const params = "pa=" + encodeURIComponent(pa) + "&pn=" + encodeURIComponent(pn) +
-    "&am=" + am + "&cu=INR&tn=" + encodeURIComponent(tn);
+  const params = "pa=" + pa + "&pn=" + encodeURIComponent(pn) +
+    "&tr=" + tr + "&am=" + am + "&cu=INR&mc=NULL&tn=" + encodeURIComponent(tn);
 
   document.getElementById("amount").textContent = "₹ " + am;
   document.getElementById("payee").textContent = pn;
